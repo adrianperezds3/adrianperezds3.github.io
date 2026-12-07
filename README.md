@@ -71,4 +71,4 @@ python -m http.server 8000
 
 ## Contacto
 
-adrianperezds3@gmail.com · [github.com/adrianperezds3](https://github.com/adrianperezds3)
+adrianperezds3@gmail.com · [github.com/adrianperezds3](https://github.com/adrianperezds3) · [LinkedIn](https://www.linkedin.com/in/adri%C3%A1n-p%C3%A9rez-708ab2308)
