@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="t d">
+  <title id="t">Diagrama del sistema de asistencia con reconocimiento facial y NFC</title>
+  <desc id="d">La cámara envía video a Python con OpenCV, que identifica al alumno. El lector NFC conectado a Arduino o ESP32 lee la tarjeta como respaldo. Ambos registros se guardan en la base de datos y se consultan en el panel de asistencia.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2b3954"/></pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+  </defs>
+  <rect width="960" height="600" fill="#0f172a"/>
+  <rect width="960" height="600" fill="url(#dots)"/>
+  <g font-family="Inter, system-ui, sans-serif">
+    <text x="48" y="64" fill="#e2e8f0" font-size="26" font-weight="700" font-family="Space Grotesk, Inter, sans-serif">Asistencia por rostro y tarjeta NFC</text>
+    <text x="48" y="94" fill="#94a3b8" font-size="16">Diagrama del sistema · proyecto en equipo de 5 integrantes</text>
+
+    <g stroke="#22d3ee" stroke-width="2.5" fill="none">
+      <path d="M268 210H362" marker-end="url(#a)"/>
+      <path d="M268 420H362" marker-end="url(#a)"/>
+      <path d="M598 210H660V280" marker-end="url(#a)"/>
+      <path d="M598 420H660V360" marker-end="url(#a)"/>
+      <path d="M760 400V470" marker-end="url(#a)"/>
+    </g>
+
+    <g>
+      <rect x="48" y="160" width="220" height="100" rx="14" fill="#162033" stroke="#3b4a66" stroke-width="1.5"/>
+      <circle cx="96" cy="210" r="22" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+      <circle cx="96" cy="210" r="9" fill="#22d3ee"/>
+      <text x="132" y="205" fill="#e2e8f0" font-size="19" font-weight="600">Cámara</text>
+      <text x="132" y="230" fill="#94a3b8" font-size="15">captura del rostro</text>
+    </g>
+    <g>
+      <rect x="364" y="160" width="234" height="100" rx="14" fill="#162033" stroke="#3b4a66" stroke-width="1.5"/>
+      <text x="386" y="203" fill="#e2e8f0" font-size="19" font-weight="600">Python + OpenCV</text>
+      <text x="386" y="230" fill="#94a3b8" font-size="15">detecta e identifica</text>
+    </g>
+    <g>
+      <rect x="48" y="370" width="220" height="100" rx="14" fill="#1e3a5f" stroke="#2563eb" stroke-width="2"/>
+      <rect x="74" y="398" width="58" height="40" rx="6" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+      <path d="M88 418c6-8 16-8 22 0M92 424c4-4 10-4 14 0" stroke="#22d3ee" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <text x="146" y="414" fill="#e2e8f0" font-size="19" font-weight="600">Tarjeta NFC</text>
+      <text x="146" y="440" fill="#bfd3f5" font-size="15">respaldo</text>
+    </g>
+    <g>
+      <rect x="364" y="370" width="234" height="100" rx="14" fill="#1e3a5f" stroke="#2563eb" stroke-width="2"/>
+      <text x="386" y="413" fill="#e2e8f0" font-size="19" font-weight="600">Arduino / ESP32</text>
+      <text x="386" y="440" fill="#bfd3f5" font-size="15">lector RC522 / PN532</text>
+    </g>
+    <g>
+      <rect x="610" y="282" width="300" height="118" rx="14" fill="#162033" stroke="#3b4a66" stroke-width="1.5"/>
+      <ellipse cx="660" cy="318" rx="26" ry="9" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+      <path d="M634 318v40c0 5 12 9 26 9s26-4 26-9v-40" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+      <text x="704" y="334" fill="#e2e8f0" font-size="19" font-weight="600">Base de datos</text>
+      <text x="704" y="360" fill="#94a3b8" font-size="15">registro de asistencias</text>
+    </g>
+    <g>
+      <rect x="610" y="472" width="300" height="86" rx="14" fill="#1e3a5f" stroke="#2563eb" stroke-width="2"/>
+      <text x="636" y="510" fill="#e2e8f0" font-size="19" font-weight="600">Panel de asistencia</text>
+      <text x="636" y="536" fill="#bfd3f5" font-size="15">consulta por alumno y fecha</text>
+    </g>
+    <text x="48" y="540" fill="#22d3ee" font-size="15" font-weight="600">En azul: mi parte</text>
+    <text x="48" y="564" fill="#94a3b8" font-size="15">hardware NFC, conexiones, interfaz e integración</text>
+  </g>
+</svg>
