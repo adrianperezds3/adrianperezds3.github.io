@@ -63,8 +63,8 @@
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
   --on-primary: #ffffff;
-  --signal: #0891b2;
-  --signal-soft: rgba(8, 145, 178, 0.1);
+  --signal: #0e7490;
+  --signal-soft: rgba(14, 116, 144, 0.08);
   --ok: #15803d;
   --error: #b91c1c;
   --shadow: 0 20px 50px -28px rgba(15, 23, 42, 0.35);
