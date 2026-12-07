@@ -533,6 +533,160 @@ a { color: inherit; }
 .modal-foot { color: var(--muted); font-size: var(--step--1); }
 body.modal-open { overflow: hidden; }
 
+/* ---------- 9. Habilidades ---------- */
+.skills {
+  display: grid;
+  gap: var(--space-6) var(--space-7);
+}
+.skill-group h3 {
+  font-size: var(--step-1);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.skill-group ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-group li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.learning {
+  padding: 0 8px;
+  border: 1px dashed var(--muted);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* ---------- 10. Trayectoria ---------- */
+.path {
+  display: grid;
+  gap: var(--space-7);
+}
+.path-title {
+  font-size: var(--step-1);
+  margin-bottom: var(--space-5);
+}
+.path h4 {
+  font-size: var(--step-1);
+  margin-bottom: var(--space-1);
+}
+.path p:not(.when) { color: var(--muted); max-width: 56ch; }
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline li {
+  position: relative;
+  padding: 0 0 var(--space-6) var(--space-6);
+  border-left: 2px solid var(--line);
+}
+.timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -7px; top: 4px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--signal);
+}
+.timeline li:first-child::before { background: var(--signal); }
+.when {
+  color: var(--signal);
+  font-size: var(--step--1);
+  font-weight: 500;
+  margin-bottom: var(--space-1);
+}
+
+.achievements {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.achievements li {
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+}
+
+/* ---------- 11. Contacto ---------- */
+.contact {
+  display: grid;
+  gap: var(--space-7);
+}
+.contact-intro h2 { font-size: var(--step-4); margin-bottom: var(--space-4); }
+.contact-intro > p { color: var(--muted); max-width: 46ch; font-size: var(--step-1); }
+
+.contact-links {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-links a:hover { color: var(--signal); }
+.contact-place { color: var(--muted); font-size: var(--step--1); margin-top: var(--space-2); }
+
+.contact-form {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+.field { display: grid; gap: var(--space-2); }
+.field label { font-weight: 600; font-size: var(--step--1); }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  font: inherit;
+}
+.field textarea { resize: vertical; min-height: 130px; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus { outline: 2px solid var(--signal); outline-offset: 0; border-color: transparent; }
+.field [aria-invalid='true'] { border-color: var(--error); }
+.field-error { color: var(--error); font-size: var(--step--1); min-height: 0; }
+.field-error:empty { display: none; }
+.field-help { color: var(--muted); font-size: 0.8rem; text-align: right; margin-top: -4px; }
+.contact-form .btn { justify-self: start; }
+.contact-form .btn[disabled] { opacity: 0.6; cursor: progress; }
+.form-status { font-weight: 500; }
+.form-status:empty { display: none; }
+.form-status.ok { color: var(--ok); }
+.form-status.error { color: var(--error); }
+
 /* ---------- 99. Pie ---------- */
 .site-footer {
   border-top: 1px solid var(--line);
@@ -547,7 +701,13 @@ body.modal-open { overflow: hidden; }
   gap: var(--space-3);
 }
 
-/* ---------- Tableta y escritorio ---------- */
+/* ---------- Tableta ---------- */
+@media (min-width: 600px) {
+  .skills { grid-template-columns: repeat(2, 1fr); }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Escritorio ---------- */
 @media (min-width: 860px) {
   .nav-toggle { display: none; }
   .nav-menu {
@@ -586,6 +746,11 @@ body.modal-open { overflow: hidden; }
     width: var(--space-5); height: 2px;
   }
   .metrics { grid-template-columns: repeat(4, 1fr); }
+
+  .skills { grid-template-columns: repeat(3, 1fr); }
+  .path { grid-template-columns: 1.2fr 1fr; gap: var(--space-8); }
+  .contact { grid-template-columns: 1fr 1.1fr; align-items: start; gap: var(--space-8); }
+  .contact-form { padding: var(--space-6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
