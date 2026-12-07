@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adrián Pérez Granados · Desarrollo web full stack y redes</title>
+  <meta name="description" content="Portafolio de Adrián Emilio Pérez Granados, estudiante de Ingeniería en Sistemas Computacionales en el ITESI. Sistemas web con PHP, JavaScript, Python y MySQL, redes e IoT." />
+  <meta name="author" content="Adrián Emilio Pérez Granados" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta property="og:title" content="Adrián Pérez Granados · Desarrollo web full stack y redes" />
+  <meta property="og:description" content="Sistemas web que reemplazan procesos manuales, de la base de datos a la interfaz, conectados con redes y hardware." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/og-portafolio.jpg" />
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Aplica el tema guardado antes de pintar para evitar parpadeo -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tema');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* sin almacenamiento: queda el tema oscuro */ }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="inicio">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Adrián Pérez Granados, ir al inicio">
+        <img src="assets/icons/favicon.svg" alt="" width="32" height="32" />
+        <span>Adrián Pérez</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Abrir menú</span>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Cambiar a modo claro">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </button>
+          <a class="btn btn-small" href="docs/CV_Adrian_Perez_Granados.pdf" download>Descargar CV</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Disponible para prácticas, residencia profesional y proyectos freelance</p>
+        <h1 id="hero-title">Adrián Emilio Pérez Granados</h1>
+        <p class="hero-role">Estudiante de Ingeniería en Sistemas Computacionales en el ITESI. Desarrollo web full stack, redes e IoT.</p>
+        <p class="hero-value">Construyo sistemas web que reemplazan hojas de Excel y procesos manuales, de la base de datos a la interfaz, y los conecto con redes y hardware.</p>
+        <div class="hero-cta">
+          <a class="btn" href="docs/CV_Adrian_Perez_Granados.pdf" download>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Descargar CV (PDF)
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/adrianperezds3" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+            Ver mi GitHub
+          </a>
+          <a class="link-quiet" href="#contacto">Escribirme</a>
+        </div>
+      </div>
+
+      <figure class="hero-network">
+        <canvas id="network" width="560" height="460" role="img"
+          aria-label="Diagrama de red: mis proyectos conectados con las tecnologías que usan. TOEICHub con PHP y MySQL, TANKS con WebSocket y JavaScript, Privacy Guard con JavaScript, Asistencia facial con Python y NFC, y el videojuego con Python."></canvas>
+        <figcaption>Mis proyectos como una red: cada paquete viaja entre un proyecto y la tecnología que usa. Toca un proyecto para verlo.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Adrián Emilio Pérez Granados. Hecho a mano con HTML, CSS y JavaScript.</p>
+      <a href="#inicio">Volver arriba</a>
+    </div>
+  </footer>
+
+  <script src="js/network.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
