@@ -89,6 +89,173 @@
         <figcaption>Mis proyectos como una red: cada paquete viaja entre un proyecto y la tecnología que usa. Toca un proyecto para verlo.</figcaption>
       </figure>
     </section>
+
+    <!-- ============================================================
+         PROYECTOS
+         ============================================================ -->
+    <section class="section" id="proyectos" aria-labelledby="proyectos-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="proyectos-title">Proyectos</h2>
+          <p>Sistemas que ya usaron personas reales, juegos en red, hardware y una investigación aplicada. En cada uno explico qué problema resolvía y qué hice yo.</p>
+        </header>
+
+        <div class="projects">
+          <article class="project project-featured" id="toeichub" aria-labelledby="toeichub-title">
+            <figure class="project-media">
+              <img src="assets/img/toeichub-dashboard.webp" width="831" height="662" loading="lazy"
+                alt="Panel principal de TOEICHub con 20 alumnos registrados, 90 % de aprobación, calificación promedio de 78.4, gráficas por aplicación y por carrera, y la bitácora de últimas actividades." />
+            </figure>
+            <div class="project-body">
+              <p class="project-meta">Cliente real: Departamento de Inglés del ITESI, equipo de 6</p>
+              <h3 id="toeichub-title">TOEICHub</h3>
+              <p>El Departamento de Inglés llevaba los resultados del examen TOEIC en hojas de Excel. TOEICHub los centraliza en un sistema web: importa el Excel tal como lo usa el departamento, calcula quién aprueba, genera reportes y constancias, y respalda la información.</p>
+              <p class="project-role"><strong>Mi aporte:</strong> desarrollo full stack de módulos de importación, reportes, perfiles con gráficas, seguridad y panel de configuración.</p>
+              <ul class="tags" aria-label="Tecnologías"><li>PHP 8</li><li>MySQL</li><li>JavaScript</li><li>Chart.js</li><li>Bootstrap</li></ul>
+              <div class="project-links">
+                <button class="btn btn-small" type="button" data-modal="modal-toeichub"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ver detalle técnico</button>
+                <a class="btn btn-small btn-ghost" href="https://github.com/adrianperezds3/toeichub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>Código</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" id="tanks" aria-labelledby="tanks-title">
+            <figure class="project-media">
+              <img src="assets/img/tanks-equipos.webp" width="1280" height="710" loading="lazy"
+                alt="Partida de TANKS! por equipos vista desde un cliente: diez tanques con aros rojos y azules según su equipo, marcador lateral y panel de red conectado." />
+            </figure>
+            <div class="project-body">
+              <p class="project-meta">Programación Web, en pareja con Ángel Avilez Martínez</p>
+              <h3 id="tanks-title">TANKS! multijugador</h3>
+              <p>Un prototipo de juego de tanques que sólo funcionaba en un navegador. Lo convertimos en multijugador en red: varias personas entran a una sala desde equipos distintos y todas ven la misma partida, con salas aisladas, reconexión y modo por equipos.</p>
+              <p class="project-role"><strong>Mi aporte:</strong> servidor de salas con WebSocket, integración de red en el juego, personalización de tanques y pruebas automatizadas.</p>
+              <ul class="tags" aria-label="Tecnologías"><li>JavaScript</li><li>Node.js</li><li>WebSocket</li><li>Canvas</li><li>Playwright</li></ul>
+              <div class="project-links">
+                <button class="btn btn-small" type="button" data-modal="modal-tanks"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ver detalle técnico</button>
+                <a class="btn btn-small btn-ghost" href="https://github.com/adrianperezds3/tanks-multijugador" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>Código</a>
+                <a class="link-quiet" href="https://adrianperezds3.github.io/tanks-multijugador/" target="_blank" rel="noopener">Jugar demo local <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" id="privacy-guard" aria-labelledby="privacy-title">
+            <figure class="project-media">
+              <img src="assets/img/privacy-guard.webp" width="1400" height="836" loading="lazy"
+                alt="Extensión Privacy Guard abierta sobre una tienda en línea de prueba: marca que el sitio no usa HTTPS y muestra un permiso detectado, un script de terceros, un posible píxel de rastreo, cuatro cookies y los enlaces a sus documentos legales." />
+            </figure>
+            <div class="project-body">
+              <p class="project-meta">Investigación aplicada en Taller de Investigación II</p>
+              <h3 id="privacy-title">Privacy Guard</h3>
+              <p>Casi nadie lee los términos de un sitio antes de aceptar cookies o permisos. Privacy Guard es una extensión de Chrome que, al abrir una página, muestra qué permisos pide, cuántas cookies y scripts de terceros carga, si hay píxeles de rastreo y qué cláusulas riesgosas tienen sus términos.</p>
+              <p class="project-role"><strong>Resultado:</strong> se validó con usuarios mediante un pretest y un postest con prueba t.</p>
+              <ul class="tags" aria-label="Tecnologías"><li>JavaScript</li><li>Chrome Extensions MV3</li><li>HTML</li><li>CSS</li></ul>
+              <div class="project-links">
+                <a class="btn btn-small btn-ghost" href="https://github.com/adrianperezds3/privacy-guard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>Código e instalación</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" id="asistencia" aria-labelledby="asistencia-title">
+            <figure class="project-media">
+              <img src="assets/img/asistencia-diagrama.svg" width="960" height="600" loading="lazy"
+                alt="Diagrama del sistema de asistencia: la cámara envía el rostro a Python con OpenCV; como respaldo, un lector NFC con Arduino o ESP32 lee la tarjeta; ambos registros llegan a la base de datos y se consultan en el panel de asistencia." />
+            </figure>
+            <div class="project-body">
+              <p class="project-meta">Hardware e IoT, equipo de 5 integrantes</p>
+              <h3 id="asistencia-title">Asistencia con reconocimiento facial y NFC</h3>
+              <p>Pasar lista a mano consume tiempo de clase y permite suplantaciones. El sistema reconoce el rostro de cada alumno con la cámara y, si falla, acepta su tarjeta NFC; cada entrada queda guardada en una base de datos que se consulta desde un panel.</p>
+              <p class="project-role"><strong>Mi aporte:</strong> conexión y programación del lector NFC, y la integración de reconocimiento, hardware y base de datos en una sola interfaz.</p>
+              <ul class="tags" aria-label="Tecnologías"><li>Python</li><li>OpenCV</li><li>Arduino / ESP32</li><li>NFC RC522</li><li>Base de datos</li></ul>
+              <p class="project-note">Código del equipo en repositorio privado.</p>
+            </div>
+          </article>
+
+          <article class="project" id="videojuego" aria-labelledby="videojuego-title">
+            <figure class="project-media">
+              <img src="assets/img/videojuego-2d.webp" width="1400" height="804" loading="lazy"
+                alt="Videojuego 2D de desplazamiento lateral: el personaje sobre la playa, fantasmas morados en plataformas de madera sobre el agua y el panel superior con vida, habilidades, contadores, puntuación y tiempo." />
+            </figure>
+            <div class="project-body">
+              <p class="project-meta">Graficación, proyecto individual</p>
+              <h3 id="videojuego-title">Run &amp; Gun 2D</h3>
+              <p>La materia pedía demostrar las cuatro transformaciones geométricas. En lugar de ejercicios sueltos hice un juego completo de desplazamiento lateral donde se usan en tiempo real, incluido un jefe final que combina traslación, rotación, escalamiento y sesgado.</p>
+              <p class="project-role"><strong>Incluye:</strong> módulo propio de transformaciones, sistema de partículas, audio sintético, menús animados e introducción cinemática.</p>
+              <ul class="tags" aria-label="Tecnologías"><li>Python</li><li>Pygame</li><li>Matemáticas 2D</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DETALLE DE PROYECTOS (modales)
+         ============================================================ -->
+    <dialog class="modal" id="modal-toeichub" aria-labelledby="modal-toeichub-title">
+      <article class="modal-inner">
+        <header class="modal-head">
+          <div>
+            <p class="project-meta">Detalle técnico</p>
+            <h2 id="modal-toeichub-title">TOEICHub</h2>
+          </div>
+          <button class="modal-close" type="button" data-close aria-label="Cerrar detalle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </header>
+
+        <section aria-labelledby="t-arch">
+          <h3 id="t-arch">Arquitectura</h3>
+          <p>Aplicación PHP tradicional con páginas protegidas por sesión y una pequeña API JSON para lo que se actualiza sin recargar (estadísticas, búsqueda, tareas y calendario).</p>
+          <ol class="arch" aria-label="Arquitectura del sistema"><li class="arch-node"><h4>Navegador</h4><ul><li>Bootstrap y Chart.js</li><li>Búsqueda instantánea</li><li>Tareas y calendario por AJAX</li></ul></li><li class="arch-node arch-main"><h4>PHP 8 en Apache</h4><ul><li>Páginas con roles: Administrador y Capturista</li><li>API JSON: stats, search, bulk, tasks</li><li>Importador y generador de XLSX propios</li><li>Respaldos programados y bitácora</li></ul></li><li class="arch-node"><h4>MySQL</h4><ul><li>Alumnos y exámenes</li><li>Usuarios y carreras</li><li>Bitácora y configuración</li></ul></li></ol>
+        </section>
+
+        <section aria-labelledby="t-retos">
+          <h3 id="t-retos">Retos técnicos superados</h3>
+          <ol class="challenges">
+            <li><strong>Importar el Excel real del departamento.</strong> Cada fecha de aplicación era una columna nueva (por ejemplo «01_MARZO 2024»). El importador las convierte en un intento por alumno, muestra una vista previa de varios archivos y permite elegir qué hacer con los conflictos: avisar, sobrescribir o mantener.</li>
+            <li><strong>Reportes .xlsx sin librerías externas.</strong> Un generador propio crea las hojas CAPTURA y REPORTE con porcentaje de aprobación por fecha, plantel y carrera, sin perder acentos.</li>
+            <li><strong>Seguridad.</strong> Las contraseñas iniciales se migran a bcrypt en el primer inicio de sesión, la sesión se cierra tras 15 minutos de inactividad y cada cambio queda en una bitácora de auditoría.</li>
+            <li><strong>Rendimiento.</strong> La tabla de alumnos pasó de tres subconsultas correlacionadas a un solo LEFT JOIN agrupado, con paginación de 25 registros.</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="t-metricas">
+          <h3 id="t-metricas">Resultados</h3>
+          <dl class="metrics"><div><dt>14</dt><dd>carreras del ITESI configuradas</dd></div><div><dt>2</dt><dd>roles con permisos distintos</dd></div><div><dt>5,000</dt><dd>registros generados para pruebas de carga</dd></div><div><dt>v2.2</dt><dd>versión entregada al departamento</dd></div></dl>
+          <p class="modal-foot">Incluye manual de instalación y manual de usuario para el departamento.</p>
+        </section>
+      </article>
+    </dialog>
+
+    <dialog class="modal" id="modal-tanks" aria-labelledby="modal-tanks-title">
+      <article class="modal-inner">
+        <header class="modal-head">
+          <div>
+            <p class="project-meta">Detalle técnico</p>
+            <h2 id="modal-tanks-title">TANKS! multijugador</h2>
+          </div>
+          <button class="modal-close" type="button" data-close aria-label="Cerrar detalle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </header>
+
+        <section aria-labelledby="k-arch">
+          <h3 id="k-arch">Arquitectura</h3>
+          <p>El navegador del anfitrión decide todo lo que pasa en la partida; el servidor sólo reenvía mensajes dentro de cada sala. Así cada sala es independiente y nadie puede alterar el resultado desde su navegador.</p>
+          <ol class="arch" aria-label="Arquitectura del sistema"><li class="arch-node"><h4>Clientes</h4><ul><li>Envían su control 60 veces por segundo</li><li>Dibujan la réplica de la partida</li></ul></li><li class="arch-node arch-main"><h4>Servidor Node.js</h4><ul><li>Agrupa conexiones por sala</li><li>Asigna un ID único a cada jugador</li><li>Avisa cuando alguien sale</li></ul></li><li class="arch-node"><h4>Anfitrión</h4><ul><li>Simula física, balas y rondas</li><li>Envía el estado 20 veces por segundo</li></ul></li></ol>
+        </section>
+
+        <section aria-labelledby="k-retos">
+          <h3 id="k-retos">Retos técnicos superados</h3>
+          <ol class="challenges">
+            <li><strong>Un error que rompía todo.</strong> Faltaba una constante de giro y el tanque quedaba en coordenadas inválidas (NaN) desde el primer instante; en red, ese error se copiaba a todos los jugadores.</li>
+            <li><strong>Orden de los mensajes.</strong> Llegaban datos antes de que existiera la partida y jugadores se inscribían sin nombre. Ahora los mensajes se retienen hasta que todo está listo y el nombre viaja antes del primer movimiento.</li>
+            <li><strong>Entrar a media partida.</strong> Quien se une tarde recibe el mapa vigente, con los bloques que ya se destruyeron.</li>
+            <li><strong>Identidad y salidas.</strong> El servidor asigna y sella el ID de cada conexión: no hay duplicados al reconectarse y nadie puede mover el tanque de otro. Si el anfitrión sale, los demás reciben un aviso y vuelven al menú.</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="k-metricas">
+          <h3 id="k-metricas">Resultados</h3>
+          <dl class="metrics"><div><dt>9 de 9</dt><dd>pruebas automatizadas con Chrome real</dd></div><div><dt>0 px</dt><dd>de diferencia entre la vista del anfitrión y del cliente</dd></div><div><dt>10</dt><dd>tanques por sala, máximo 6 por equipo</dd></div><div><dt>~1 KB</dt><dd>por actualización de estado, 20 veces por segundo</dd></div></dl>
+        </section>
+      </article>
+    </dialog>
   </main>
 
   <footer class="site-footer">

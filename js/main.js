@@ -61,5 +61,27 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach((s) => io.observe(s));
   }
 
+  /* ---------- Modales de detalle de proyecto ---------- */
+  let lastTrigger = null;
+  document.querySelectorAll('[data-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dlg = document.getElementById(btn.dataset.modal);
+      if (!dlg || typeof dlg.showModal !== 'function') return;
+      lastTrigger = btn;
+      dlg.showModal();
+      document.body.classList.add('modal-open');
+      dlg.querySelector('[data-close]').focus();
+    });
+  });
+  document.querySelectorAll('dialog.modal').forEach((dlg) => {
+    dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    // Clic fuera del contenido (sobre el fondo) cierra el modal
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => {
+      document.body.classList.remove('modal-open');
+      if (lastTrigger) lastTrigger.focus();
+    });
+  });
+
   document.getElementById('year').textContent = new Date().getFullYear();
 });
