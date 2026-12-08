@@ -1,7 +1,7 @@
 'use strict';
 /**
  * main.js — Interacciones generales del portafolio:
- *  - Tema claro/oscuro (se recuerda en localStorage).
+ *  - Pantalla de arranque, efecto CRT e inclinación 3D de capturas.
  *  - Menú móvil y resaltado de la sección visible.
  *  - Encabezado con borde al desplazarse.
  */
@@ -9,21 +9,59 @@
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
 
-  /* ---------- Tema ---------- */
-  const themeBtn = document.querySelector('.theme-toggle');
-  const syncThemeLabel = () => {
-    const dark = root.getAttribute('data-theme') === 'dark';
-    themeBtn.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0F172A' : '#F6F8FB');
-  };
-  themeBtn.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('tema', next); } catch (e) { /* sin almacenamiento */ }
-    syncThemeLabel();
-    document.dispatchEvent(new CustomEvent('themechange'));
+  /* ---------- Pantalla de arranque (una vez por sesión) ---------- */
+  const boot = document.getElementById('boot');
+  if (boot) {
+    let seen = false;
+    try { seen = sessionStorage.getItem('boot') === '1'; } catch (e) { /* sin almacenamiento */ }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (seen || reduce) {
+      boot.hidden = true;
+    } else {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        try { sessionStorage.setItem('boot', '1'); } catch (e) { /* sin almacenamiento */ }
+        boot.classList.add('off');
+        setTimeout(() => { boot.hidden = true; }, 460);
+        window.removeEventListener('keydown', finish);
+      };
+      boot.addEventListener('click', finish);
+      window.addEventListener('keydown', finish);
+      setTimeout(finish, 2300);
+    }
+  }
+
+  /* ---------- Efecto CRT (líneas de barrido) ---------- */
+  const crtBtn = document.querySelector('.crt-toggle');
+  const syncCrt = () => crtBtn.setAttribute('aria-pressed', String(!root.classList.contains('crt-off')));
+  crtBtn.addEventListener('click', () => {
+    const off = root.classList.toggle('crt-off');
+    try { localStorage.setItem('crt', off ? 'off' : 'on'); } catch (e) { /* sin almacenamiento */ }
+    syncCrt();
   });
-  syncThemeLabel();
+  syncCrt();
+
+  /* ---------- Inclinación 3D de las capturas con el mouse ---------- */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.tilt').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.classList.add('is-tilting');
+        el.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', () => {
+        el.classList.remove('is-tilting');
+        el.style.setProperty('--ry', '0deg');
+        el.style.setProperty('--rx', '0deg');
+      });
+    });
+  }
 
   /* ---------- Menú móvil ---------- */
   const toggle = document.querySelector('.nav-toggle');

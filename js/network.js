@@ -80,7 +80,7 @@
 
   // Medidas de cada nodo (pastilla con texto).
   function measure(n) {
-    ctx.font = n.project ? '600 15px "Space Grotesk", sans-serif' : '500 12px "JetBrains Mono", monospace';
+    ctx.font = n.project ? '700 15px "Space Grotesk", sans-serif' : '400 19px "VT323", monospace';
     const tw = ctx.measureText(n.label).width;
     n.w = tw + (n.project ? 30 : 20);
     n.h = n.project ? 36 : 26;
@@ -134,14 +134,17 @@
       const dim = hover && hover !== n && !edges.some((e) => touches(e, hover) && touches(e, n));
       ctx.globalAlpha = dim ? 0.5 : 1;
       const x = n.x - n.w / 2, y = n.y - n.h / 2;
-      roundRect(x, y, n.w, n.h, n.project ? 10 : 13);
+      roundRect(x, y, n.w, n.h, n.project ? 2 : 0);
       ctx.fillStyle = n.project ? colors.surface : colors.bg;
       ctx.fill();
       ctx.lineWidth = n === hover ? 2 : 1.25;
-      ctx.strokeStyle = n === hover ? colors.signal : n.project ? colors.muted : colors.line;
+      ctx.strokeStyle = n === hover ? colors.signal : n.project ? colors.primary : colors.line;
+      ctx.shadowColor = n.project ? colors.primary : 'transparent';
+      ctx.shadowBlur = n.project ? (n === hover ? 18 : 8) : 0;
       ctx.stroke();
+      ctx.shadowBlur = 0;
 
-      ctx.font = n.project ? '600 15px "Space Grotesk", sans-serif' : '500 12px "JetBrains Mono", monospace';
+      ctx.font = n.project ? '700 15px "Space Grotesk", sans-serif' : '400 19px "VT323", monospace';
       ctx.fillStyle = n.project ? colors.text : colors.muted;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
