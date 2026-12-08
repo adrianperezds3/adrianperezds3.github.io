@@ -1,42 +1,45 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Adrián Pérez Granados · Desarrollo web full stack y redes</title>
   <meta name="description" content="Portafolio de Adrián Emilio Pérez Granados, estudiante de Ingeniería en Sistemas Computacionales en el ITESI. Sistemas web con PHP, JavaScript, Python y MySQL, redes e IoT." />
   <meta name="author" content="Adrián Emilio Pérez Granados" />
-  <meta name="theme-color" content="#0F172A" />
+  <meta name="theme-color" content="#0D0221" />
   <meta property="og:title" content="Adrián Pérez Granados · Desarrollo web full stack y redes" />
   <meta property="og:description" content="Sistemas web que reemplazan procesos manuales, de la base de datos a la interfaz, conectados con redes y hardware." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/img/og-portafolio.jpg" />
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/press-start-2p-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
 
-  <!-- Aplica el tema guardado antes de pintar para evitar parpadeo -->
+  <!-- Modo CRT (líneas de barrido) recordado entre visitas -->
   <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('tema');
-        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (e) { /* sin almacenamiento: queda el tema oscuro */ }
-    })();
+    try { if (localStorage.getItem('crt') === 'off') document.documentElement.classList.add('crt-off'); } catch (e) {}
   </script>
 </head>
 <body>
+  <!-- Pantalla de arranque (una vez por sesión; clic o tecla para saltar) -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-screen">
+      <p class="boot-line">ADRIAN-OS v1.0 &nbsp;(C) 2026 ITESI</p>
+      <p class="boot-line">MEMORIA ........ 640K OK</p>
+      <p class="boot-line">CARGANDO PROYECTOS ... 5</p>
+      <p class="boot-line">CONECTANDO RED ......... OK</p>
+      <p class="boot-start">▶ PRESIONA START</p>
+    </div>
+  </div>
+
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header" id="inicio">
     <nav class="nav container" aria-label="Navegación principal">
       <a class="brand" href="#inicio" aria-label="Adrián Pérez Granados, ir al inicio">
         <img src="assets/icons/favicon.svg" alt="" width="32" height="32" />
-        <span>Adrián Pérez</span>
+        <span>ADRIÁN<b>.dev</b></span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
@@ -50,11 +53,10 @@
         <li><a href="#trayectoria">Trayectoria</a></li>
         <li><a href="#contacto">Contacto</a></li>
         <li class="nav-actions">
-          <button class="theme-toggle" type="button" aria-label="Cambiar a modo claro">
-            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <button class="crt-toggle" type="button" aria-pressed="true" title="Líneas de barrido estilo monitor CRT">
+            <span aria-hidden="true">CRT</span><span class="sr-only">Efecto de monitor antiguo</span>
           </button>
-          <a class="btn btn-small" href="docs/CV_Adrian_Perez_Granados.pdf" download>Descargar CV</a>
+          <a class="btn btn-small" href="docs/CV_Adrian_Perez_Granados.pdf" download>CV</a>
         </li>
       </ul>
     </nav>
@@ -64,30 +66,31 @@
     <!-- ============================================================
          HERO
          ============================================================ -->
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-text">
-        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Disponible para prácticas, residencia profesional y proyectos freelance</p>
-        <h1 id="hero-title">Adrián Emilio Pérez Granados</h1>
-        <p class="hero-role">Estudiante de Ingeniería en Sistemas Computacionales en el ITESI. Desarrollo web full stack, redes e IoT.</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-scene" id="scene" aria-hidden="true"></canvas>
+      <div class="hero-inner container">
+        <p class="kicker"><span class="blink" aria-hidden="true">▶</span> JUGADOR 1 &nbsp;·&nbsp; LISTO PARA PRÁCTICAS, RESIDENCIA Y FREELANCE</p>
+        <h1 id="hero-title" class="hero-name"><span>Adrián Emilio</span> <span>Pérez Granados</span></h1>
+        <p class="hero-role">Ingeniería en Sistemas Computacionales · ITESI<br />Desarrollo web full stack · Redes · IoT</p>
         <p class="hero-value">Construyo sistemas web que reemplazan hojas de Excel y procesos manuales, de la base de datos a la interfaz, y los conecto con redes y hardware.</p>
         <div class="hero-cta">
-          <a class="btn" href="docs/CV_Adrian_Perez_Granados.pdf" download>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Descargar CV (PDF)
+          <a class="btn btn-big" href="docs/CV_Adrian_Perez_Granados.pdf" download>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
+            Descargar CV
           </a>
-          <a class="btn btn-ghost" href="https://github.com/adrianperezds3" target="_blank" rel="noopener">
+          <a class="btn btn-alt btn-big" href="https://github.com/adrianperezds3" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
-            Ver mi GitHub
+            GitHub
           </a>
-          <a class="link-quiet" href="#contacto">Escribirme</a>
+          <a class="link-quiet" href="#contacto">o escríbeme</a>
         </div>
+        <dl class="hero-stats">
+          <div><dt>5</dt><dd>proyectos</dd></div>
+          <div><dt>1</dt><dd>cliente real</dd></div>
+          <div><dt>7.º</dt><dd>semestre</dd></div>
+        </dl>
       </div>
-
-      <figure class="hero-network">
-        <canvas id="network" width="560" height="460" role="img"
-          aria-label="Diagrama de red: mis proyectos conectados con las tecnologías que usan. TOEICHub con PHP y MySQL, TANKS con WebSocket y JavaScript, Privacy Guard con JavaScript, Asistencia facial con Python y NFC, y el videojuego con Python."></canvas>
-        <figcaption>Mis proyectos como una red: cada paquete viaja entre un proyecto y la tecnología que usa. Toca un proyecto para verlo.</figcaption>
-      </figure>
+      <a class="scroll-hint" href="#proyectos" aria-label="Ir a proyectos"><span aria-hidden="true">▼</span></a>
     </section>
 
     <!-- ============================================================
@@ -96,18 +99,27 @@
     <section class="section" id="proyectos" aria-labelledby="proyectos-title">
       <div class="container">
         <header class="section-head">
-          <h2 id="proyectos-title">Proyectos</h2>
+          <p class="kicker">SELECCIONA UN NIVEL</p>
+          <h2 id="proyectos-title" class="title-3d">Proyectos</h2>
           <p>Sistemas que ya usaron personas reales, juegos en red, hardware y una investigación aplicada. En cada uno explico qué problema resolvía y qué hice yo.</p>
         </header>
 
+        <figure class="level-map crt">
+          <div class="crt-screen">
+            <canvas id="network" width="560" height="460" role="img"
+              aria-label="Mapa de niveles: mis proyectos conectados con las tecnologías que usan. TOEICHub con PHP y MySQL, TANKS con WebSocket y JavaScript, Privacy Guard con JavaScript, Asistencia facial con Python y NFC, y el videojuego con Python."></canvas>
+          </div>
+          <figcaption>Mapa de niveles: cada paquete viaja entre un proyecto y la tecnología que usa. Toca un proyecto para entrar.</figcaption>
+        </figure>
+
         <div class="projects">
-          <article class="project project-featured" id="toeichub" aria-labelledby="toeichub-title">
-            <figure class="project-media">
-              <img src="assets/img/toeichub-dashboard.webp" width="831" height="662" loading="lazy"
-                alt="Panel principal de TOEICHub con 20 alumnos registrados, 90 % de aprobación, calificación promedio de 78.4, gráficas por aplicación y por carrera, y la bitácora de últimas actividades." />
+          <article class="project project-featured" id="toeichub" data-level="1-1" aria-labelledby="toeichub-title">
+            <figure class="project-media crt tilt">
+              <div class="crt-screen"><img src="assets/img/toeichub-dashboard.webp" width="831" height="662" loading="lazy"
+                alt="Panel principal de TOEICHub con 20 alumnos registrados, 90 % de aprobación, calificación promedio de 78.4, gráficas por aplicación y por carrera, y la bitácora de últimas actividades." /></div>
             </figure>
             <div class="project-body">
-              <p class="project-meta">Cliente real: Departamento de Inglés del ITESI, equipo de 6</p>
+              <p class="project-meta"><span class="level">NIVEL 1-1</span> Cliente real: Departamento de Inglés del ITESI, equipo de 6</p>
               <h3 id="toeichub-title">TOEICHub</h3>
               <p>El Departamento de Inglés llevaba los resultados del examen TOEIC en hojas de Excel. TOEICHub los centraliza en un sistema web: importa el Excel tal como lo usa el departamento, calcula quién aprueba, genera reportes y constancias, y respalda la información.</p>
               <p class="project-role"><strong>Mi aporte:</strong> desarrollo full stack de módulos de importación, reportes, perfiles con gráficas, seguridad y panel de configuración.</p>
@@ -119,13 +131,13 @@
             </div>
           </article>
 
-          <article class="project" id="tanks" aria-labelledby="tanks-title">
-            <figure class="project-media">
-              <img src="assets/img/tanks-equipos.webp" width="1280" height="710" loading="lazy"
-                alt="Partida de TANKS! por equipos vista desde un cliente: diez tanques con aros rojos y azules según su equipo, marcador lateral y panel de red conectado." />
+          <article class="project" id="tanks" data-level="1-2" aria-labelledby="tanks-title">
+            <figure class="project-media crt tilt">
+              <div class="crt-screen"><img src="assets/img/tanks-equipos.webp" width="1280" height="710" loading="lazy"
+                alt="Partida de TANKS! por equipos vista desde un cliente: diez tanques con aros rojos y azules según su equipo, marcador lateral y panel de red conectado." /></div>
             </figure>
             <div class="project-body">
-              <p class="project-meta">Programación Web, en pareja con Ángel Avilez Martínez</p>
+              <p class="project-meta"><span class="level">NIVEL 1-2</span> Programación Web, en pareja con Ángel Avilez Martínez</p>
               <h3 id="tanks-title">TANKS! multijugador</h3>
               <p>Un prototipo de juego de tanques que sólo funcionaba en un navegador. Lo convertimos en multijugador en red: varias personas entran a una sala desde equipos distintos y todas ven la misma partida, con salas aisladas, reconexión y modo por equipos.</p>
               <p class="project-role"><strong>Mi aporte:</strong> servidor de salas con WebSocket, integración de red en el juego, personalización de tanques y pruebas automatizadas.</p>
@@ -138,13 +150,13 @@
             </div>
           </article>
 
-          <article class="project" id="privacy-guard" aria-labelledby="privacy-title">
-            <figure class="project-media">
-              <img src="assets/img/privacy-guard.webp" width="960" height="600" loading="lazy"
-                alt="Extensión Privacy Guard abierta sobre una tienda en línea de prueba: marca que el sitio no usa HTTPS y muestra un permiso detectado, un script de terceros, un posible píxel de rastreo, cuatro cookies y los enlaces a sus documentos legales." />
+          <article class="project" id="privacy-guard" data-level="1-3" aria-labelledby="privacy-title">
+            <figure class="project-media crt tilt">
+              <div class="crt-screen"><img src="assets/img/privacy-guard.webp" width="960" height="600" loading="lazy"
+                alt="Extensión Privacy Guard abierta sobre una tienda en línea de prueba: marca que el sitio no usa HTTPS y muestra un permiso detectado, un script de terceros, un posible píxel de rastreo, cuatro cookies y los enlaces a sus documentos legales." /></div>
             </figure>
             <div class="project-body">
-              <p class="project-meta">Investigación aplicada en Taller de Investigación II</p>
+              <p class="project-meta"><span class="level">NIVEL 1-3</span> Investigación aplicada en Taller de Investigación II</p>
               <h3 id="privacy-title">Privacy Guard</h3>
               <p>Casi nadie lee los términos de un sitio antes de aceptar cookies o permisos. Privacy Guard es una extensión de Chrome que, al abrir una página, muestra qué permisos pide, cuántas cookies y scripts de terceros carga, si hay píxeles de rastreo y qué cláusulas riesgosas tienen sus términos.</p>
               <p class="project-role"><strong>Resultado:</strong> se validó con usuarios mediante un pretest y un postest con prueba t.</p>
@@ -155,13 +167,13 @@
             </div>
           </article>
 
-          <article class="project" id="asistencia" aria-labelledby="asistencia-title">
-            <figure class="project-media">
-              <img src="assets/img/asistencia-diagrama.svg" width="960" height="600" loading="lazy"
-                alt="Diagrama del sistema de asistencia: la cámara envía el rostro a Python con OpenCV; como respaldo, un lector NFC con Arduino o ESP32 lee la tarjeta; ambos registros llegan a la base de datos y se consultan en el panel de asistencia." />
+          <article class="project" id="asistencia" data-level="1-4" aria-labelledby="asistencia-title">
+            <figure class="project-media crt tilt">
+              <div class="crt-screen"><img src="assets/img/asistencia-diagrama.svg" width="960" height="600" loading="lazy"
+                alt="Diagrama del sistema de asistencia: la cámara envía el rostro a Python con OpenCV; como respaldo, un lector NFC con Arduino o ESP32 lee la tarjeta; ambos registros llegan a la base de datos y se consultan en el panel de asistencia." /></div>
             </figure>
             <div class="project-body">
-              <p class="project-meta">Hardware e IoT, equipo de 5 integrantes</p>
+              <p class="project-meta"><span class="level">NIVEL 1-4</span> Hardware e IoT, equipo de 5 integrantes</p>
               <h3 id="asistencia-title">Asistencia con reconocimiento facial y NFC</h3>
               <p>Pasar lista a mano consume tiempo de clase y permite suplantaciones. El sistema reconoce el rostro de cada alumno con la cámara y, si falla, acepta su tarjeta NFC; cada entrada queda guardada en una base de datos que se consulta desde un panel.</p>
               <p class="project-role"><strong>Mi aporte:</strong> conexión y programación del lector NFC, y la integración de reconocimiento, hardware y base de datos en una sola interfaz.</p>
@@ -170,13 +182,13 @@
             </div>
           </article>
 
-          <article class="project" id="videojuego" aria-labelledby="videojuego-title">
-            <figure class="project-media">
-              <img src="assets/img/videojuego-2d.webp" width="1400" height="804" loading="lazy"
-                alt="Videojuego 2D de desplazamiento lateral: el personaje sobre la playa, fantasmas morados en plataformas de madera sobre el agua y el panel superior con vida, habilidades, contadores, puntuación y tiempo." />
+          <article class="project" id="videojuego" data-level="1-5" aria-labelledby="videojuego-title">
+            <figure class="project-media crt tilt">
+              <div class="crt-screen"><img src="assets/img/videojuego-2d.webp" width="1400" height="804" loading="lazy"
+                alt="Videojuego 2D de desplazamiento lateral: el personaje sobre la playa, fantasmas morados en plataformas de madera sobre el agua y el panel superior con vida, habilidades, contadores, puntuación y tiempo." /></div>
             </figure>
             <div class="project-body">
-              <p class="project-meta">Graficación, proyecto individual</p>
+              <p class="project-meta"><span class="level">NIVEL 1-5</span> Graficación, proyecto individual</p>
               <h3 id="videojuego-title">Run &amp; Gun 2D</h3>
               <p>La materia pedía demostrar las cuatro transformaciones geométricas. En lugar de ejercicios sueltos hice un juego completo de desplazamiento lateral donde se usan en tiempo real, incluido un jefe final que combina traslación, rotación, escalamiento y sesgado.</p>
               <p class="project-role"><strong>Incluye:</strong> módulo propio de transformaciones, sistema de partículas, audio sintético, menús animados e introducción cinemática.</p>
@@ -193,7 +205,8 @@
     <section class="section" id="habilidades" aria-labelledby="habilidades-title">
       <div class="container">
         <header class="section-head">
-          <h2 id="habilidades-title">Stack y habilidades</h2>
+          <p class="kicker">INVENTARIO</p>
+          <h2 id="habilidades-title" class="title-3d">Stack y habilidades</h2>
           <p>Lo que he usado en proyectos entregados o en el trabajo. Marco aparte lo que estoy aprendiendo; no uso porcentajes porque no medirían nada real.</p>
         </header>
         <div class="skills">
@@ -213,7 +226,8 @@
     <section class="section" id="trayectoria" aria-labelledby="trayectoria-title">
       <div class="container">
         <header class="section-head">
-          <h2 id="trayectoria-title">Trayectoria y formación</h2>
+          <p class="kicker">PARTIDAS GUARDADAS</p>
+          <h2 id="trayectoria-title" class="title-3d">Trayectoria y formación</h2>
           <p>Estudio, trabajo y proyecto en paralelo desde la preparatoria: de ahí viene buena parte de lo que sé.</p>
         </header>
         <div class="path">
@@ -243,7 +257,7 @@
             </ol>
           </div>
           <div>
-            <h3 class="path-title">Certificaciones y logros</h3>
+            <h3 class="path-title">Logros desbloqueados</h3>
             <ul class="achievements">
               <li><h4>Proyecto institucional: TOEICHub</h4><p>Sistema web entregado al Departamento de Inglés del ITESI, en un equipo de 6.</p></li>
               <li><h4>Requisito de inglés liberado</h4><p>Acreditado en el ITESI.</p></li>
@@ -262,7 +276,8 @@
     <section class="section" id="contacto" aria-labelledby="contacto-title">
       <div class="container contact">
         <div class="contact-intro">
-          <h2 id="contacto-title">Hablemos</h2>
+          <p class="kicker"><span class="blink" aria-hidden="true">▶</span> INSERTA UNA MONEDA</p>
+          <h2 id="contacto-title" class="title-3d">Hablemos</h2>
           <p>¿Buscas a alguien para prácticas, residencia profesional o un sistema para tu negocio? Escríbeme y te respondo en menos de dos días.</p>
           <ul class="contact-links">
             <li>
@@ -287,6 +302,8 @@
           </ul>
         </div>
 
+        <div class="window">
+        <div class="window-bar" aria-hidden="true"><span>mensaje.exe</span><i></i><i></i><i></i></div>
         <form class="contact-form" id="contact-form" novalidate
           action="https://formsubmit.co/adrianperezds3@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio" />
@@ -321,6 +338,7 @@
           <button class="btn" type="submit">Enviar mensaje</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
+        </div>
       </div>
     </section>
 
@@ -328,6 +346,7 @@
          DETALLE DE PROYECTOS (modales)
          ============================================================ -->
     <dialog class="modal" id="modal-toeichub" aria-labelledby="modal-toeichub-title">
+      <div class="window-bar" aria-hidden="true"><span>toeichub_detalle.exe</span><i></i><i></i><i></i></div>
       <article class="modal-inner">
         <header class="modal-head">
           <div>
@@ -362,6 +381,7 @@
     </dialog>
 
     <dialog class="modal" id="modal-tanks" aria-labelledby="modal-tanks-title">
+      <div class="window-bar" aria-hidden="true"><span>tanks_detalle.exe</span><i></i><i></i><i></i></div>
       <article class="modal-inner">
         <header class="modal-head">
           <div>
@@ -398,10 +418,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Adrián Emilio Pérez Granados. Hecho a mano con HTML, CSS y JavaScript.</p>
-      <a href="#inicio">Volver arriba</a>
+      <a href="#inicio">▲ Volver arriba</a>
     </div>
   </footer>
 
+  <script src="js/scene.js" defer></script>
   <script src="js/network.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/contact.js" defer></script>
