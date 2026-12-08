@@ -1,26 +1,11 @@
 'use strict';
-/**
- * network.js — Topología interactiva del hero.
- *
- * Dibuja mis proyectos (nodos grandes) conectados con las tecnologías que usan
- * (nodos pequeños), al estilo del modo simulación de Cisco Packet Tracer:
- * "paquetes" viajan por los enlaces. Al pasar el cursor sobre un nodo se
- * resaltan sus enlaces; al tocar un proyecto se abre su sección.
- *
- * - Coordenadas lógicas fijas (560 × 460); el canvas escala con CSS.
- * - Nitidez en pantallas de alta densidad (devicePixelRatio).
- * - Respeta prefers-reduced-motion: sin paquetes animados.
- * - Se pausa cuando el hero no está en pantalla o la pestaña está oculta.
- */
 (() => {
   const canvas = document.getElementById('network');
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
-  // Dos distribuciones: horizontal (escritorio) y vertical (teléfono).
   const LAYOUTS = { wide: { w: 560, h: 460 }, narrow: { w: 360, h: 520 } };
   let W = 560, H = 460;
 
-  // x, y = escritorio · nx, ny = teléfono
   const NODES = [
     { id: 'toeichub', label: 'TOEICHub', x: 170, y: 140, nx: 100, ny: 115, project: true },
     { id: 'privacy-guard', label: 'Privacy Guard', x: 440, y: 150, nx: 262, ny: 118, project: true },
@@ -78,7 +63,6 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  // Medidas de cada nodo (pastilla con texto).
   function measure(n) {
     ctx.font = n.project ? '700 15px "Space Grotesk", sans-serif' : '400 19px "VT323", monospace';
     const tw = ctx.measureText(n.label).width;
@@ -101,7 +85,6 @@
   function draw() {
     ctx.clearRect(0, 0, W, H);
 
-    // Enlaces
     for (const e of edges) {
       const lit = hover && touches(e, hover);
       ctx.beginPath();
@@ -114,7 +97,6 @@
     }
     ctx.globalAlpha = 1;
 
-    // Paquetes
     for (const p of packets) {
       const x = p.from.x + (p.to.x - p.from.x) * p.t;
       const y = p.from.y + (p.to.y - p.from.y) * p.t;
@@ -129,7 +111,6 @@
       ctx.globalAlpha = 1;
     }
 
-    // Nodos
     for (const n of NODES) {
       const dim = hover && hover !== n && !edges.some((e) => touches(e, hover) && touches(e, n));
       ctx.globalAlpha = dim ? 0.5 : 1;
@@ -186,7 +167,6 @@
   }
   function stop() { running = false; }
 
-  // Interacción
   function nodeAt(evt) {
     const r = canvas.getBoundingClientRect();
     const x = ((evt.clientX - r.left) / r.width) * W;
@@ -212,7 +192,6 @@
     if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
   });
 
-  // Ciclo de vida
   function init() {
     readColors();
     resize();
@@ -235,6 +214,5 @@
     resizeTimer = setTimeout(() => { packets.length = 0; resize(); draw(); }, 120);
   });
 
-  // Esperar las fuentes para medir bien las etiquetas
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(init);
 })();

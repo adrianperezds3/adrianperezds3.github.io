@@ -1,11 +1,4 @@
 'use strict';
-/**
- * scene.js — Escena synthwave en 3D para el hero, dibujada en <canvas>:
- * cielo con estrellas, sol retro con franjas, montañas de alambre y un
- * piso de rejilla en perspectiva que avanza hacia la cámara.
- * El mouse inclina la cámara (paralaje). Con prefers-reduced-motion se
- * dibuja un solo cuadro estático. Se pausa cuando el hero no está visible.
- */
 (function () {
   const canvas = document.getElementById('scene');
   if (!canvas || !canvas.getContext) return;
@@ -17,7 +10,6 @@
   let camX = 0, camTX = 0, camY = 0, camTY = 0;
   let stars = [], mountains = [], skyGrad = null;
 
-  // Números pseudoaleatorios repetibles: la escena luce igual en cada visita
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
@@ -26,7 +18,6 @@
     stars = Array.from({ length: 140 }, () => ({
       x: rnd(), y: rnd() * 0.95, r: rnd() * 1.3 + 0.3, p: rnd() * Math.PI * 2,
     }));
-    // Perfil de montañas: dos cordilleras a los lados, valle al centro
     mountains = [];
     const n = 48;
     for (let i = 0; i <= n; i++) {
@@ -72,7 +63,6 @@
   function sun() {
     const cx = sunX - camX * 14;
     const cy = horizon - sunR * 0.42 + camY * 6;
-    // Resplandor
     const glow = ctx.createRadialGradient(cx, cy, sunR * 0.6, cx, cy, sunR * 2.1);
     glow.addColorStop(0, 'rgba(255, 42, 109, 0.45)');
     glow.addColorStop(1, 'rgba(255, 42, 109, 0)');
@@ -89,7 +79,6 @@
     g.addColorStop(1, '#ff2a6d');
     ctx.fillStyle = g;
     ctx.fillRect(cx - sunR, cy - sunR, sunR * 2, sunR * 2);
-    // Franjas horizontales que se abren hacia abajo (persiana retro)
     const shift = reduce ? 0 : (t * 0.25) % 14;
     for (let k = 0; k < 9; k++) {
       const y = cy - sunR * 0.05 + k * 14 + shift - 14;
@@ -122,7 +111,6 @@
     ctx.shadowBlur = 8;
     ctx.stroke();
     ctx.shadowBlur = 0;
-    // Aristas internas tipo malla
     ctx.strokeStyle = 'rgba(5, 217, 232, 0.25)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -143,7 +131,7 @@
     ctx.fillStyle = g;
     ctx.fillRect(0, top, W, H - top);
 
-    const vx = W / 2 - camX * 40; // punto de fuga
+    const vx = W / 2 - camX * 40;
     const depth = H - top;
     ctx.save();
     ctx.beginPath();
@@ -152,7 +140,6 @@
     ctx.shadowColor = '#ff2a6d';
     ctx.shadowBlur = 10;
 
-    // Líneas que convergen en el punto de fuga
     const lines = 26;
     for (let i = -lines; i <= lines; i++) {
       const xb = vx + i * (W / 9);
@@ -164,10 +151,9 @@
       ctx.stroke();
     }
 
-    // Líneas horizontales con perspectiva que avanzan
     const speed = reduce ? 0 : (t * 0.012) % 1;
     for (let k = 0; k < 22; k++) {
-      const z = (k + 1 - speed) / 22;          // 0 (lejos) → 1 (cerca)
+      const z = (k + 1 - speed) / 22;
       const y = top + Math.pow(z, 2.6) * depth;
       ctx.strokeStyle = `rgba(255, 42, 109, ${0.25 + z * 0.65})`;
       ctx.lineWidth = 0.6 + z * 1.6;
@@ -178,7 +164,6 @@
     }
     ctx.restore();
 
-    // Neblina sobre el horizonte
     const haze = ctx.createLinearGradient(0, top - 30, 0, top + 40);
     haze.addColorStop(0, 'rgba(255, 42, 109, 0)');
     haze.addColorStop(0.5, 'rgba(255, 42, 109, 0.35)');

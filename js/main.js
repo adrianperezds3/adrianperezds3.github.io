@@ -1,19 +1,12 @@
 'use strict';
-/**
- * main.js — Interacciones generales del portafolio:
- *  - Pantalla de arranque, efecto CRT e inclinación 3D de capturas.
- *  - Menú móvil y resaltado de la sección visible.
- *  - Encabezado con borde al desplazarse.
- */
 
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
 
-  /* ---------- Pantalla de arranque (una vez por sesión) ---------- */
   const boot = document.getElementById('boot');
   if (boot) {
     let seen = false;
-    try { seen = sessionStorage.getItem('boot') === '1'; } catch (e) { /* sin almacenamiento */ }
+    try { seen = sessionStorage.getItem('boot') === '1'; } catch (e) {}
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (seen || reduce) {
       boot.hidden = true;
@@ -22,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const finish = () => {
         if (done) return;
         done = true;
-        try { sessionStorage.setItem('boot', '1'); } catch (e) { /* sin almacenamiento */ }
+        try { sessionStorage.setItem('boot', '1'); } catch (e) {}
         boot.classList.add('off');
         setTimeout(() => { boot.hidden = true; }, 460);
         window.removeEventListener('keydown', finish);
@@ -33,17 +26,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* ---------- Efecto CRT (líneas de barrido) ---------- */
   const crtBtn = document.querySelector('.crt-toggle');
   const syncCrt = () => crtBtn.setAttribute('aria-pressed', String(!root.classList.contains('crt-off')));
   crtBtn.addEventListener('click', () => {
     const off = root.classList.toggle('crt-off');
-    try { localStorage.setItem('crt', off ? 'off' : 'on'); } catch (e) { /* sin almacenamiento */ }
+    try { localStorage.setItem('crt', off ? 'off' : 'on'); } catch (e) {}
     syncCrt();
   });
   syncCrt();
 
-  /* ---------- Inclinación 3D de las capturas con el mouse ---------- */
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('.tilt').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
@@ -63,7 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- Menú móvil ---------- */
   const toggle = document.querySelector('.nav-toggle');
   const menu = document.getElementById('nav-menu');
   const closeMenu = () => {
@@ -79,13 +69,11 @@ document.addEventListener('DOMContentLoaded', () => {
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
-  /* ---------- Encabezado al desplazarse ---------- */
   const header = document.querySelector('.site-header');
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Sección visible en el menú ---------- */
   const links = Array.from(menu.querySelectorAll('a[href^="#"]'));
   const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window && sections.length) {
@@ -99,7 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach((s) => io.observe(s));
   }
 
-  /* ---------- Modales de detalle de proyecto ---------- */
   let lastTrigger = null;
   document.querySelectorAll('[data-modal]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -113,7 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.querySelectorAll('dialog.modal').forEach((dlg) => {
     dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
-    // Clic fuera del contenido (sobre el fondo) cierra el modal
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => {
       document.body.classList.remove('modal-open');

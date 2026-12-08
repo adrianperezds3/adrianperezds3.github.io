@@ -1,12 +1,4 @@
 'use strict';
-/**
- * contact.js — Validación del formulario de contacto del lado del cliente.
- *
- * - Valida nombre, correo y mensaje al salir de cada campo y al enviar.
- * - Muestra el error junto al campo (aria-invalid + aria-describedby).
- * - Envía con fetch a FormSubmit (sin servidor propio). Si el servicio no
- *   responde, ofrece abrir el correo del visitante con el mensaje ya escrito.
- */
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('contact-form');
   if (!form) return;
@@ -75,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setStatus('Revisa los campos marcados.', 'error');
       return;
     }
-    if (form.elements._honey.value) return; // bot
+    if (form.elements._honey.value) return;
 
     submit.disabled = true;
     submit.textContent = 'Enviando…';
